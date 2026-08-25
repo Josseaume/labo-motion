@@ -1,0 +1,89 @@
+/* ============ TOKENS — monde sombre assumé (labo de nuit) ============ */
+:root {
+  --bg: #0b0e16;
+  --bg2: #0e1220;
+  --surface: #141a28;
+  --surface2: #1a2134;
+  --line: #232c42;
+  --ink: #e9edf6;
+  --ink-dim: #8b94ab;
+  --teal: #5eead4;
+  --magenta: #f472b6;
+  --gold: #fbbf24;
+  --violet: #a78bfa;
+  --display: 'Unbounded', system-ui, sans-serif;
+  --body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+::selection { background: var(--teal); color: #06251f; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+/* ============ STRUCTURE DES SPÉCIMENS ============ */
+.spec {
+  position: relative;
+  padding: 7rem 2rem;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.spec + .spec { border-top: 1px solid var(--line); }
+.spec-label {
+  display: flex; align-items: center; gap: 0.9rem;
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em;
+  color: var(--ink-dim); text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.spec-label .idx { color: var(--teal); font-weight: 600; }
+.spec-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.spec h2 {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(1.4rem, 3.2vw, 2.1rem);
+  letter-spacing: -0.01em; text-wrap: balance;
+  margin-bottom: 0.6rem;
+}
+.spec .note { color: var(--ink-dim); max-width: 58ch; margin-bottom: 2.6rem; }
+.spec .note kbd {
+  font-family: var(--mono); font-size: 0.8em; color: var(--teal);
+  border: 1px solid var(--line); border-radius: 5px; padding: 0.1em 0.45em;
+}
+
+/* cadre générique pour les démos canvas */
+.stage {
+  position: relative; border: 1px solid var(--line); border-radius: 18px;
+  background: var(--bg2); overflow: hidden;
+}
+.stage canvas { display: block; width: 100%; height: 420px; }
+
+/* révélation au scroll */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ============ FOOTER ============ */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 4rem 2rem 5rem; text-align: center;
+}
+footer .sig { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.18em; color: var(--ink-dim); }
+footer .sig b { color: var(--teal); font-weight: 600; }
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

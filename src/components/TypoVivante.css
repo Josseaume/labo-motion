@@ -1,0 +1,49 @@
+.typo-rows { display: flex; flex-direction: column; gap: 2.4rem; }
+.typo-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.4rem; }
+.typo-row .tag {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--ink-dim);
+  letter-spacing: 0.14em; min-width: 9.5rem; text-transform: uppercase;
+}
+.fx-shiny {
+  font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 4vw, 2.6rem);
+  background: linear-gradient(120deg, #4a5570 30%, #f7faff 50%, #4a5570 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: sheen 3.2s linear infinite;
+}
+.fx-gradient {
+  font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 4vw, 2.6rem);
+  background: linear-gradient(90deg, var(--teal), var(--violet), var(--magenta), var(--gold), var(--teal));
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: hueflow 6s linear infinite;
+}
+@keyframes hueflow { to { background-position: 300% 0; } }
+.fx-wave {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, 2.6rem); color: var(--teal);
+}
+.fx-wave span {
+  display: inline-block;
+  animation: wave 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.07s);
+}
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-0.35em); }
+}
+.fx-scramble {
+  font-family: var(--mono); font-weight: 600;
+  font-size: clamp(1.3rem, 3.4vw, 2.2rem);
+  color: var(--gold); cursor: default;
+}
+.fx-type { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 4vw, 2.6rem); }
+.fx-type .word { color: var(--magenta); }
+.fx-type .caret {
+  display: inline-block; width: 0.08em; height: 1em; background: var(--magenta);
+  vertical-align: -0.12em; margin-left: 0.08em;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }

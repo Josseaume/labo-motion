@@ -1,0 +1,26 @@
+.tilt-zone { display: flex; justify-content: center; perspective: 1100px; padding: 1rem 0; }
+.tilt-card {
+  position: relative; width: min(420px, 90%); border-radius: 20px;
+  background: linear-gradient(160deg, var(--surface2), var(--bg2));
+  border: 1px solid var(--line);
+  padding: 2.2rem; transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+  will-change: transform; overflow: hidden;
+}
+.tilt-card:hover { box-shadow: 0 30px 80px -20px rgba(167, 139, 250, 0.35); }
+.tilt-glare {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.16), transparent 55%);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.tilt-card:hover .tilt-glare { opacity: 1; }
+.tilt-card .chip {
+  display: inline-block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em;
+  color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.4); border-radius: 99px;
+  padding: 0.25em 0.9em; margin-bottom: 1.2rem; transform: translateZ(40px);
+}
+.tilt-card h3 {
+  font-family: var(--display); font-weight: 600; font-size: 1.5rem;
+  margin-bottom: 0.6rem; transform: translateZ(55px);
+}
+.tilt-card p { color: var(--ink-dim); font-size: 0.95rem; transform: translateZ(30px); }

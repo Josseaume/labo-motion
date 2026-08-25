@@ -1,0 +1,29 @@
+.orbit-stage { position: relative; height: 460px; display: flex; align-items: center; justify-content: center; }
+.orbit-center {
+  position: relative; z-index: 3; width: 92px; height: 92px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-weight: 600; font-size: 0.8rem;
+  background: radial-gradient(circle at 35% 30%, #243052, var(--surface));
+  border: 1px solid var(--line);
+  box-shadow: 0 0 60px rgba(167, 139, 250, 0.25);
+}
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 1px dashed rgba(139, 148, 171, 0.28);
+  top: 50%; left: 50%; translate: -50% -50%;
+}
+.ring.r1 { width: 210px; height: 210px; animation: orbit-spin 14s linear infinite; }
+.ring.r2 { width: 330px; height: 330px; animation: orbit-spin 24s linear infinite reverse; }
+.ring.r3 { width: 440px; height: 440px; animation: orbit-spin 38s linear infinite; }
+@keyframes orbit-spin { to { transform: rotate(1turn); } }
+.sat {
+  position: absolute; top: 0; left: 50%; translate: -50% -50%;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 0.68rem; font-weight: 600;
+  background: var(--surface2); border: 1px solid var(--line);
+}
+.ring.r1 .sat { animation: orbit-spin 14s linear infinite reverse; color: var(--teal); border-color: rgba(94, 234, 212, 0.5); }
+.ring.r2 .sat { animation: orbit-spin 24s linear infinite; color: var(--magenta); border-color: rgba(244, 114, 182, 0.5); }
+.ring.r3 .sat { animation: orbit-spin 38s linear infinite reverse; color: var(--gold); border-color: rgba(251, 191, 36, 0.5); }
+.sat.b { top: auto; bottom: 0; translate: -50% 50%; }

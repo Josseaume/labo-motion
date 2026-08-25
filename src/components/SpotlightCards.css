@@ -1,0 +1,29 @@
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
+.cards .reveal { display: flex; }
+.spot-card {
+  --mx: 50%;
+  --my: 50%;
+  position: relative; border-radius: 16px; padding: 1px; width: 100%;
+  background: var(--line); overflow: hidden; isolation: isolate;
+}
+.spot-card::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(240px circle at var(--mx) var(--my), var(--glow, rgba(94, 234, 212, 0.8)), transparent 65%);
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.spot-card:hover::before { opacity: 1; }
+.spot-card-inner {
+  position: relative; z-index: 1; border-radius: 15px; height: 100%;
+  background: var(--surface); padding: 1.7rem 1.5rem; overflow: hidden;
+}
+.spot-card-inner::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(320px circle at var(--mx) var(--my), var(--glow-soft, rgba(94, 234, 212, 0.1)), transparent 60%);
+  opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
+}
+.spot-card:hover .spot-card-inner::before { opacity: 1; }
+.spot-card .glyph { font-family: var(--mono); font-size: 1.5rem; color: var(--accent, var(--teal)); margin-bottom: 0.9rem; }
+.spot-card h3 { font-family: var(--display); font-weight: 400; font-size: 1.02rem; margin-bottom: 0.45rem; }
+.spot-card p { font-size: 0.92rem; color: var(--ink-dim); }
+.spot-card.c2 { --glow: rgba(244, 114, 182, 0.8); --glow-soft: rgba(244, 114, 182, 0.1); --accent: var(--magenta); }
+.spot-card.c3 { --glow: rgba(251, 191, 36, 0.8); --glow-soft: rgba(251, 191, 36, 0.1); --accent: var(--gold); }

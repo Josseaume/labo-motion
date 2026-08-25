@@ -1,0 +1,43 @@
+.hero {
+  position: relative; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 2rem; overflow: hidden;
+}
+.hero-aurora {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  filter: blur(38px) saturate(1.25); opacity: 0.85;
+}
+.hero-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: radial-gradient(rgba(233, 237, 246, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black, transparent 75%);
+}
+.hero-inner { position: relative; z-index: 2; }
+.hero .eyebrow {
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.28em;
+  color: var(--ink-dim); text-transform: uppercase; margin-bottom: 1.6rem;
+}
+.hero h1 {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(2.6rem, 8.5vw, 6.2rem);
+  line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance;
+  background: linear-gradient(110deg, var(--ink) 35%, var(--teal) 46%, var(--magenta) 52%, var(--ink) 64%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: sheen 5.5s linear infinite;
+}
+@keyframes sheen { to { background-position: -250% 0; } }
+.hero .sub {
+  margin-top: 1.6rem; color: var(--ink-dim);
+  font-family: var(--mono); font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  min-height: 1.6em;
+}
+.hero .scroll-hint {
+  position: absolute; bottom: 2.2rem; left: 50%; translate: -50% 0;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.22em; color: var(--ink-dim);
+  animation: bob 2.2s ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translateY(7px); } }
