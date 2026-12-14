@@ -15,7 +15,7 @@ Seule la partie visuelle a été gardée : pas de backend, pas d'authentificatio
 
 | Dossier | Contenu |
 |---|---|
-| `components/magicui/` | 20 composants [Magic UI](https://magicui.design) (licence MIT) : animated beam, bento grid, border beam, marquee, meteors, neon gradient card, retro grid, shimmer / shiny button, shine border, sparkles text, text reveal, word pull up, word rotate, gauge circle, dot pattern… |
+| `components/magicui/` | 21 composants [Magic UI](https://magicui.design) (licence MIT) : animated beam, bento grid, border beam, marquee, meteors, neon gradient card, retro grid, shimmer / shiny button, shine border, sparkles text, text reveal, word pull up, word rotate, gauge circle, dot pattern… |
 | `components/ui/` | bouton de base et fond en spirale (`simplex-noise`) |
 | `components/UserForm/` | formulaire en plusieurs étapes : sélecteurs de taille et de poids, interrupteur, barre de progression, textes en fondu |
 | `components/pages/` | pages complètes (accueil, fonctionnalités, FAQ, histoire, tableau de bord, connexion) |
@@ -24,4 +24,4 @@ Seule la partie visuelle a été gardée : pas de backend, pas d'authentificatio
 | `index.css`, `App.css` | styles globaux et animations CSS |
 | `lib/utils.ts` | l'utilitaire `cn()` attendu par les composants Magic UI |
 
-Crédits : interface Sportracker par elisha bajemon et Arthur Josseaume ; composants Magic UI sous licence MIT.
+Crédits : dépôt Sportracker publié par elisha bajemon ; composants Magic UI sous licence MIT.
